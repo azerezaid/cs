@@ -12,7 +12,7 @@
 
     <div class="card border-0 shadow-sm">
         <div class="card-body">
-            <h1 class="card-title fs-3 fw-bold">Dashboard</h1>
+            <h1 class="card-title fs-3 fw-bold">Dashboards</h1>
             <p class="card-text text-muted mb-3">Anda masuk sebagai <span class="fw-semibold text-dark">{{ auth()->user()->name }}</span>.</p>
             <p class="card-text text-muted">Email Anda sudah terverifikasi dan Anda dapat menggunakan semua fitur akun.</p>
         </div>
