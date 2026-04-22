@@ -31,6 +31,13 @@
                                     required />
 
                                 <x-input
+                                    label="Username"
+                                    name="username"
+                                    type="text"
+                                    :value="old('username', auth()->user()->username)"
+                                    disabled />
+
+                                <x-input
                                     label="Email"
                                     name="email"
                                     type="email"

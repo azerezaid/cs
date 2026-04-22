@@ -1,35 +1,45 @@
-<x-layouts.app>
-    <div class="space-y-6">
-        <div class="rounded-3xl border border-[#e3e3e0] bg-[#f8fafc] p-6 text-sm text-[#1b1b18] dark:border-[#3E3E3A] dark:bg-[#121212] dark:text-[#EDEDEC]">
-            <div class="mb-4 flex items-center gap-3 text-[#1b1b18] dark:text-[#EDEDEC]">
-                <i class="bi bi-envelope-check text-lg"></i>
-                <span class="font-semibold">Tautan verifikasi dikirim</span>
+@extends('layouts.app')
+
+@section('content')
+<div class="container d-flex align-items-center justify-content-center min-vh-100 py-5">
+    <div class="row justify-content-center w-100">
+        <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+            <div class="card shadow border-1 rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-envelope-check fs-1 text-success"></i>
+                        <h3 class="mt-2">Verifikasi Email</h3>
+                        <hr class="my-4">
+                    </div>
+
+                    <div class="text-start mb-4">
+                        <h5 class="fw-semibold mb-2">Tautan verifikasi dikirim</h5>
+                        <p class="text-muted">Terima kasih sudah mendaftar. Silakan buka email Anda dan klik tautan verifikasi untuk melanjutkan.</p>
+                    </div>
+
+                    @if (session('status') === 'verification-link-sent')
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        Tautan verifikasi baru telah dikirim ke alamat email Anda.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    @endif
+
+                    <form method="POST" action="{{ route('verification.send') }}" class="mb-3">
+                        @csrf
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-arrow-clockwise me-2"></i>Kirim Ulang Tautan
+                        </button>
+                    </form>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-link w-100 text-decoration-none">
+                            Logout
+                        </button>
+                    </form>
+                </div>
             </div>
-            <p class="text-sm text-[#706f6c] dark:text-[#A1A09A]">
-                Terima kasih sudah mendaftar. Silakan buka email Anda dan klik tautan verifikasi untuk melanjutkan.
-            </p>
         </div>
-
-        @if (session('status') === 'verification-link-sent')
-        <div class="rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-700 dark:border-green-500/30 dark:bg-green-950/20 dark:text-green-200">
-            Tautan verifikasi baru telah dikirim ke alamat email Anda.
-        </div>
-        @endif
-
-        <form method="POST" action="{{ route('verification.send') }}" class="space-y-4">
-            @csrf
-
-            <x-button type="submit">
-                <i class="bi bi-arrow-clockwise"></i>
-                Kirim ulang tautan verifikasi
-            </x-button>
-        </form>
-
-        <form method="POST" action="{{ route('logout') }}" class="text-center">
-            @csrf
-            <button type="submit" class="text-sm font-semibold text-[#1b1b18] underline decoration-[#1b1b18] underline-offset-4 hover:text-[#333333] dark:text-[#EDEDEC] dark:hover:text-[#ffffff]">
-                Logout
-            </button>
-        </form>
     </div>
-</x-layouts.app>
+</div>
+@endsection

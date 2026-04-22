@@ -43,6 +43,12 @@
                             autofocus />
 
                         <x-input
+                            label="Username"
+                            name="username"
+                            icon="at"
+                            required />
+
+                        <x-input
                             label="Email"
                             name="email"
                             type="email"

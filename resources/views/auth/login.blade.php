@@ -20,7 +20,7 @@
 
                         <div class="text-start mb-4">
                             <h1 class="h3 mb-2">Login</h1>
-                            <p class="text-muted">Masuk dengan akun yang sudah terdaftar.</p>
+                            <p class="text-muted">Masuk dengan username dan password.</p>
                         </div>
 
                         @if (session('status'))
@@ -41,12 +41,12 @@
                         </div>
                         @endif
 
-                        <!-- Email Input -->
+                        <!-- Username Input -->
                         <x-input
-                            label="Email Address"
-                            name="email"
-                            type="email"
-                            autocomplete="email" />
+                            label="Username"
+                            name="username"
+                            type="text"
+                            autocomplete="username" />
 
                         <!-- Password Input -->
                         <x-input
